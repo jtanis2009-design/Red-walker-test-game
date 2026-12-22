@@ -1,0 +1,1 @@
+{ "name": "skinwalkers-paradise", "private": true, "scripts": { "sim": "node tools/sim.js 300", "test:online": "node tools/online_test.js" } }

@@ -1,0 +1,48 @@
+/* The Red Walker hunt */
+/* ---------- hunt ---------- */
+#screen-hunt { background: #000; touch-action: none; }
+#hunt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hunt-hud {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding-block: 10px; padding-left: var(--gutter-l); padding-right: var(--gutter-r); pointer-events: none;
+}
+.hunt-hud > * { pointer-events: auto; }
+.skin-bar { display: flex; gap: 3px; }
+.skin-bar i { width: 12px; height: 16px; background: var(--red); border: 1px solid #000; display: block; transform: skewX(-8deg); }
+.skin-bar i.gone { background: #2a1415; }
+.hunt-night { font-family: var(--f-tv); font-size: 1.3rem; letter-spacing: .14em; color: var(--ink); flex: 1; text-align: center; }
+.hunt-targets { display: flex; gap: 4px; }
+.hunt-targets span { position: relative; width: 28px; height: 28px; border: 1px solid var(--red); border-radius: 2px; overflow: hidden; }
+.hunt-targets img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.4) brightness(.7); }
+.hunt-targets span.dead { opacity: .3; border-color: var(--line); }
+.hunt-msg {
+  position: absolute; left: 0; right: 0; top: 22%; text-align: center; pointer-events: none;
+  font-family: var(--f-tv); font-size: 1.6rem; letter-spacing: .1em; color: var(--ink); text-shadow: 0 0 6px #000;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+}
+.hunt-msg .red { color: var(--red-hi); }
+.hunt-touch { position: absolute; inset: auto 0 0 0; height: 46%; pointer-events: none; }
+.hunt-touch.off { display: none; }
+.stick {
+  position: absolute; left: calc(28px + env(safe-area-inset-left, 0px)); bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(236, 230, 218, .25); background: rgba(236, 230, 218, .04);
+  pointer-events: auto; touch-action: none;
+}
+.stick-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgba(236, 230, 218, .25); }
+.tbtn {
+  position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%;
+  font-family: var(--f-tv); font-size: 1.1rem; letter-spacing: .08em; color: var(--ink);
+  border: 2px solid var(--line); background: rgba(20, 18, 19, .7);
+}
+.tbtn-throw { right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(40px + env(safe-area-inset-bottom, 0px)); width: 92px; height: 92px; border-color: var(--green); }
+.tbtn-curse { right: calc(126px + env(safe-area-inset-right, 0px)); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 72px; height: 72px; border-color: var(--red); }
+.tbtn.on { background: color-mix(in srgb, var(--red) 55%, transparent); }
+.hunt-over .end { text-align: center; }
+.hunt-intro { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 18px; text-align: left; align-items: start; }
+.hunt-intro img { width: 100%; border-radius: 3px; display: block; }
+.hunt-intro ul { margin: 8px 0 0; padding-left: 1.1em; color: #d6cfc3; font-size: .9rem; }
+#screen-hunt{--red:#c4262f;--red-hi:#ff5a4e;--green:#2c8a4a;--ink:#f3efe6;--line:#2e2827;--panel:#141213;--f-tv:VT323,monospace;color:#f3efe6;position:fixed;inset:0}
+#screen-hunt .overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(0,0,0,.86);overflow:auto;padding:20px}
+#screen-hunt .end{max-width:640px;display:grid;gap:14px}#screen-hunt .end h2{font:400 clamp(34px,8vw,54px)/1 Anton,sans-serif;margin:0}#screen-hunt .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:600px){.hunt-intro{grid-template-columns:1fr}.hunt-intro img{max-width:150px}}
+#screen-hunt .btn-red{background:#ff5a4e;color:#2a0503;border-color:#ff5a4e}.hunt-targets img{filter:none!important}

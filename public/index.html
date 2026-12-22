@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skinwalker's Paradise</title>
+<meta name="claude:search" content="Skinwalker's Paradise, a horror social deduction game like Mafia or Werewolf. Up to fifteen hand-drawn people sit in a run-down holiday resort, and some of them are skinwalkers. Talk, vote, survive the night with one flashlight, or play as a skinwalker yourself. Includes the Red Walker night hunt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b40">
+<link rel="icon" href="assets/cast/11.jpg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hunt.css">
+</head>
+<body>
+
+<main id="screen-title" class="screen">
+  <div class="sign"><h1><span>Skinwalker's</span><b>Paradise</b></h1></div>
+  <div class="audience" id="audience" aria-hidden="true"></div>
+  <nav class="menu">
+    <button class="btn go" id="b-continue" hidden>Continue your game</button>
+    <button class="btn go" id="b-solo">Play alone</button>
+    <button class="btn hot" id="b-online">Play with friends</button>
+    <p class="note" id="online-note" hidden>Playing with friends needs the online version of this page.</p>
+    <div class="pair"><button class="btn" id="b-canon">The notebook game</button><button class="btn" id="b-hunt">The Red Walker</button></div>
+    <div class="pair"><button class="btn quiet" id="b-rules">How to play</button><button class="btn quiet" id="b-files">Case files</button><button class="btn quiet" id="b-sound">Sound on</button></div>
+  </nav>
+</main>
+
+<main id="screen-setup" class="screen page" hidden>
+  <header><button class="btn quiet" data-go="title">Back</button><h2 id="setup-title">Choose your face</h2></header>
+  <div id="join-box" class="join" hidden>
+    <label>Your name<input id="in-name" maxlength="14" autocomplete="nickname" placeholder="Name"></label>
+    <button class="btn hot" id="b-create">Make a room</button>
+    <label>Room code<input id="in-code" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD"></label>
+    <button class="btn go" id="b-join">Join room</button>
+    <p class="err" id="join-err" role="alert"></p>
+  </div>
+  <div id="lobby-code" class="code" hidden></div>
+  <div class="faces" id="faces"></div>
+  <p class="look" id="look"></p>
+  <div class="opts" id="opts"></div>
+  <button class="btn hot big" id="b-start">Sit down</button>
+</main>
+
+<main id="screen-game" class="screen" hidden>
+  <div class="hud"><b id="h-phase"></b><span id="h-time" role="timer"></span><i id="h-bar"></i><span id="h-alive"></span><button class="btn quiet" id="b-pause">Pause</button><button class="btn quiet" id="b-clues">Clues</button><button class="btn quiet" id="b-exit">Leave</button></div>
+  <section class="room" id="room">
+    <div class="tv"><p id="tv" aria-live="polite"></p></div>
+    <div class="seats" id="seats"></div>
+    <div class="dark" id="dark" aria-hidden="true"></div>
+  </section>
+  <section class="talk">
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="bar" id="bar"></div>
+    <form class="type" id="type"><input id="in-chat" maxlength="160" autocomplete="off" placeholder="Say something"><button class="btn go">Send</button></form>
+  </section>
+  <div class="curtain" id="curtain" hidden></div>
+</main>
+
+<main id="screen-end" class="screen page" hidden></main>
+<main id="screen-text" class="screen page" hidden><header><button class="btn quiet" data-go="title">Back</button><h2 id="text-title"></h2></header><div id="text-body"></div></main>
+
+<main id="screen-hunt" class="screen" hidden>
+  <canvas id="hunt-canvas"></canvas>
+  <div class="hunt-hud"><div class="skin-bar" id="hunt-skin"></div><div class="hunt-night" id="hunt-night"></div><div class="hunt-targets" id="hunt-targets"></div><button class="btn quiet" id="hunt-exit">Leave</button></div>
+  <div class="hunt-msg" id="hunt-msg"></div>
+  <div class="hunt-touch" id="hunt-touch"><div class="stick" id="stick"><div class="stick-knob" id="stick-knob"></div></div><button class="tbtn tbtn-curse" id="tb-curse">CURSE</button><button class="tbtn tbtn-throw" id="tb-throw">THROW</button></div>
+  <div class="overlay hunt-over" id="hunt-over" hidden></div>
+</main>
+
+<dialog id="sheet"></dialog>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hunt.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,36 +1,4 @@
-// Balance check: node tools/sim.js [games]
-// Plays many games with scripted players and prints win rates.
-const Engine = require('../js/engine.js');
-const N = +process.argv[2] || 400;
-
-function play(strategy, diff, seed) {
-  const g = new Engine({ seed, diff });
-  g.start();
-  let rounds = 0, youDied = false;
-  while (!g.over && rounds < 15) {
-    let acted = false;
-    let e;
-    while ((e = g.nextLine())) {
-      if (strategy === 'oracle' && g.youAlive() && !acted && g.dayLineCount > 4) {
-        const t = g.swAlive()[0];
-        g.playerAccuse(t.id, g.bestReason(t.id, 0));
-        acted = true;
-      }
-    }
-    let vote = null;
-    if (strategy === 'oracle' && g.youAlive()) vote = g.swAlive()[0].id;
-    g.runVote(vote);
-    if (g.over) break;
-    g.runNight();
-    if (!g.youAlive()) youDied = true;
-    if (g.over) break;
-    g.nextRound();
-    rounds++;
-  }
-  return { win: g.over === 'humans', rounds: g.round, youDied, swVoted: g.deaths.filter((d) => g.P(d).sw && g.P(d).death.cause === 'vote').length, humansVoted: g.deaths.filter((d) => !g.P(d).sw && g.P(d).death.cause === 'vote').length, lines: g.log.length };
-}
-for (const diff of ['normal', 'nightmare']) for (const s of ['passive', 'oracle']) {
-  let w = 0, r = 0, d = 0, sv = 0, hv = 0, l = 0;
-  for (let i = 0; i < N; i++) { const x = play(s, diff, i * 7919 + 1); w += x.win; r += x.rounds; d += x.youDied; sv += x.swVoted; hv += x.humansVoted; l += x.lines; }
-  console.log(`${diff.padEnd(9)} ${s.padEnd(8)} win ${(100 * w / N).toFixed(1)}%  rounds ${(r / N).toFixed(2)}  youDied ${(100 * d / N).toFixed(0)}%  swVoted ${(sv / N).toFixed(2)} humansVoted ${(hv / N).toFixed(2)} lines ${(l / N).toFixed(0)}`);
-}
+// Balance check: node tools/sim.js 400   (plays whole games with only computer players)
+const G=require('../public/js/core.js');const n=+process.argv[2]||200;
+for(const total of [15,12,9,6]) for(const diff of ['normal','nightmare']){let hw=0,rd=0,claims=0,hits=0;for(let i=0;i<n;i++){const g=new G({seed:i*7919+total,set:{total,diff,day:90}});g.solo=i%2==0;let t=0;g.start(0);while(g.phase!=='end'&&t<4e6){t+=300;g.tick(t);}if(g.phase!=='end')throw Error('never ended');hw+=g.over==='humans';rd+=g.round;JSON.stringify(G.from(JSON.parse(JSON.stringify(g))).view(null,t));hits+=g.hist.filter(h=>h.lit&&h.lit.some(x=>x.hit)).length}
+console.log(total,diff,'humans win',(100*hw/n).toFixed(0)+'%','rounds',(rd/n).toFixed(1),'torch hits/game',(hits/n).toFixed(2))}
